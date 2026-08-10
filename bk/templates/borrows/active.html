@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>利用者</th>
+            <th>本</th>
+            <th>貸出日</th>
+        </tr>
+        {% for borrow, user, book in borrows %}
+            <tr>
+                <td>{{ borrow.borrow_id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ borrow.borrowed_date }}</td>
+                <td><a href="{{ url_for('borrow_app.return_book', borrow_id = borrow.borrow_id) }}">返却</a></td>
+            <tr>
+        {% endfor %}
+    </table>
+{% endblock %}

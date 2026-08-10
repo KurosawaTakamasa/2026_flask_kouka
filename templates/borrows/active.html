@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}貸出中の本一覧{% endblock %}
+
+{% block content %}
+    <div class="lib-card">
+        <div class="lib-card-tab">貸出台帳</div>
+        <h1 class="lib-page-title">貸出中の本一覧</h1>
+        <div class="lib-table-wrap">
+            <table class="lib-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>利用者</th>
+                        <th>本</th>
+                        <th>貸出日時</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for borrow, user, book in borrows %}
+                    <tr>
+                        <td class="lib-cell-mono">{{ borrow.borrow_id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td class="lib-cell-title">{{ book.title | capitalize() }}</td>
+                        <td class="lib-cell-mono">{{ borrow.borrowed_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <span class="lib-actions">
+                                <a class="lib-link" href="{{ url_for('borrow_app.return_book', borrow_id = borrow.borrow_id) }}">返却</a>
+                                <span class="lib-stamp lib-stamp-red">貸出中</span>
+                            </span>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr class="lib-table-empty">
+                        <td colspan="5">現在貸出中の本はありません。</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}本の情報を編集{% endblock %}
+
+{% block content %}
+    <h1>本の情報を編集</h1>
+    <form method="POST">
+        {{form.csrf_token}}
+        <p>本ID: {{book.book_id}}</p>
+        <label for="title">タイトル</label>
+        <input type="text" id="title" name="title" value="{{book.title}}">
+        <br>
+        <label for="author">著者</label>
+        <input type="text" id="author" name="author" value="{{book.author}}">
+        <br>
+        <label for="genre">ジャンル</label>
+        <select name="genre" id="genre">
+            <option value="" selected disabled>{{book.genre}}</option>
+            <option value="小説">小説</option>
+            <option value="ビジネス">ビジネス</option>
+            <option value="自己啓発">自己啓発</option>
+            <option value="小説">趣味</option>
+        </select>
+        <br>
+        <label for="stock">在庫数</label>
+        <input type="number" id="stock" name="stock" value="{{book.stock}}">
+        <br>
+        <input type="submit" value="変更する">
+    </form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}本の一覧{% endblock %}
+
+{% block content %}
+    <h1>本の一覧</h1>
+    <table>
+        <tr>
+            <th>タイトル</th>
+            <th>著者</th>
+            <th>ジャンル</th>
+            <th>在庫冊数</th>
+        </tr>
+    {% for book in books %}
+        <tr>
+            <td>{{book.title}}</td>
+            <td>{{book.author}}</td>
+            <td>{{book.genre}}</td>
+            <td>{{book.stock}}</td>
+            <td>
+                <a href="{{ url_for('books_app.update', book_id = book.book_id) }}">編集</a>
+                <a href="{{ url_for('books_app.delete', book_id = book.book_id) }}">削除</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </table>
+    <p><a href="{{url_for('books_app.create')}}">新規登録</a></p>
+{% endblock %}

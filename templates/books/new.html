@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}新規登録{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">受入カード</div>
+        <h1 class="lib-page-title">本の新規登録</h1>
+        <form method="POST" class="lib-form">
+            {{form.csrf_token}}
+            <div class="lib-field">
+                {{form.title.label}}
+                {{form.title}}
+            </div>
+            <div class="lib-field">
+                {{form.author.label}}
+                {{form.author}}
+            </div>
+            <div class="lib-field">
+                {{form.genre_id.label}}
+                {{form.genre_id}}
+            </div>
+            <div class="lib-field">
+                {{form.stock.label}}
+                {{form.stock}}
+            </div>
+            <div class="lib-field lib-field-submit">
+                {{form.submit(class_="lib-btn")}}
+            </div>
+        </form>
+    </div>
+{% endblock %}

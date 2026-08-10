@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}ページが見つかりません{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow lib-card-center">
+        <div class="lib-card-tab">エラー</div>
+        <h1 class="lib-page-title">404 Not Found</h1>
+        <p class="lib-form-note">指定されたページは見つかりませんでした。</p>
+        <a class="lib-btn" href="{{ url_for('home') }}">ホームに戻る</a>
+    </div>
+{% endblock %}

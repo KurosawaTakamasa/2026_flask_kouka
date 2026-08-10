@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}ログイン{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">管理者認証</div>
+        <h1 class="lib-page-title">ログイン</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="lib-flash-success">
+                {% for message in messages %}
+                <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('admins_app.login') }}" method="POST" class="lib-form" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="lib-field">
+                {{ form.login_id.label }}
+                {{ form.login_id }}
+            </div>
+            <div class="lib-field">
+                {{ form.password.label }}
+                {{ form.password }}
+            </div>
+            <div class="lib-field lib-field-submit">
+                {{ form.submit(class_="lib-btn") }}
+            </div>
+        </form>
+    </div>
+{% endblock %}

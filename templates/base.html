@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} | 図書館管理システム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="lib-topbar">
+        <div class="lib-topbar-inner">
+            <a class="lib-brand" href="/">
+                <span class="lib-brand-mark">📖</span>
+                <span class="lib-brand-text">
+                    <span class="lib-brand-title">図書館管理システム</span>
+                    <span class="lib-brand-sub">Library Ledger</span>
+                </span>
+            </a>
+            {% if current_user.is_authenticated %}
+            <nav class="lib-nav" aria-label="グローバルナビゲーション">
+                <div class="lib-nav-group">
+                    <span class="lib-menu-tag">利用者</span>
+                    <a class="lib-nav-link{% if request.path == url_for('users_app.list') %} is-active{% endif %}" href="{{ url_for('users_app.list') }}">一覧</a>
+                    <a class="lib-nav-link{% if request.path == url_for('users_app.create') %} is-active{% endif %}" href="{{ url_for('users_app.create') }}">登録</a>
+                </div>
+                <div class="lib-nav-group">
+                    <span class="lib-menu-tag">蔵書</span>
+                    <a class="lib-nav-link{% if request.path == url_for('books_app.list') %} is-active{% endif %}" href="{{ url_for('books_app.list') }}">一覧</a>
+                    <a class="lib-nav-link{% if request.path == url_for('books_app.create') %} is-active{% endif %}" href="{{ url_for('books_app.create') }}">登録</a>
+                    <a class="lib-nav-link{% if request.path == url_for('books_app.genre_list') %} is-active{% endif %}" href="{{ url_for('books_app.genre_list') }}">ジャンル一覧</a>
+                    <a class="lib-nav-link{% if request.path == url_for('books_app.create_genre') %} is-active{% endif %}" href="{{ url_for('books_app.create_genre') }}">ジャンル登録</a>
+                </div>
+                <div class="lib-nav-group">
+                    <span class="lib-menu-tag">貸出</span>
+                    <a class="lib-nav-link{% if request.path == url_for('borrow_app.borrow') %} is-active{% endif %}" href="{{ url_for('borrow_app.borrow') }}">貸出処理</a>
+                    <a class="lib-nav-link{% if request.path == url_for('borrow_app.list') %} is-active{% endif %}" href="{{ url_for('borrow_app.list') }}">貸出中一覧</a>
+                    <a class="lib-nav-link{% if request.path == url_for('borrow_app.history') %} is-active{% endif %}" href="{{ url_for('borrow_app.history') }}">返却済み</a>
+                </div>
+                <div class="lib-nav-group">
+                    <span class="lib-menu-tag">管理者</span>
+                    <a class="lib-nav-link{% if request.path == url_for('admins_app.create') %} is-active{% endif %}" href="{{ url_for('admins_app.create') }}">新規登録</a>
+                </div>
+                <div class="lib-nav-group lib-nav-account">
+                    <span class="lib-nav-user"> <a href="{{ url_for('admins_app.profile') }}">{{ current_user.name }}</a> さん</span>
+                    <form method="POST" action="{{ url_for('admins_app.logout') }}" class="lib-logout-form">
+                        <button type="submit" class="lib-logout-btn">ログアウト</button>
+                    </form>
+                </div>
+            </nav>
+            {% else %}
+            <nav class="lib-nav" aria-label="グローバルナビゲーション">
+                <a class="lib-nav-link" href="{{ url_for('admins_app.login') }}">ログイン</a>
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+    <main class="lib-shell">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

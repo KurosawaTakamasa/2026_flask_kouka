@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}利用者一覧{% endblock %}
+
+{% block content %}
+    <h1>利用者一覧</h1>
+    <ul>
+    {% for user in users %}
+        <li>
+            {{ user.name }} ({{ user.email }})
+            - <a href="{{ url_for('users_app.update', user_id = user.user_id) }}">編集</a>
+            - <a href="{{ url_for('users_app.delete', user_id = user.user_id) }}">削除</a>
+        </li>
+    {% endfor %}
+    </ul>
+    <p><a href="{{url_for('users_app.create')}}">利用者登録</a></p>
+{% endblock %}

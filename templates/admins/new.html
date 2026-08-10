@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}管理者登録{% endblock %}
+
+{% from "_formhelpers.html" import render_field %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">管理者</div>
+        <h1 class="lib-page-title">管理者登録</h1>
+        <form method="POST" class="lib-form" novalidate>
+            {{ form.csrf_token }}
+            {{ render_field(form.name) }}
+            {{ render_field(form.login_id) }}
+            {{ render_field(form.password) }}
+            {{ render_field(form.confirm_password) }}
+            <div class="lib-field lib-field-submit">
+                {{ form.submit(class_="lib-btn") }}
+            </div>
+        </form>
+    </div>
+{% endblock %}

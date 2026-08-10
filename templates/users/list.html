@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}利用者一覧{% endblock %}
+
+{% block content %}
+    <div class="lib-card">
+        <div class="lib-card-tab">利用者名簿</div>
+        <h1 class="lib-page-title">利用者一覧</h1>
+        <ul class="lib-list">
+        {% for user in users %}
+            <li class="lib-list-row">
+                <span class="lib-list-main">
+                    <span class="lib-list-name">{{ user.name }}</span>
+                    <span class="lib-list-email">{{ user.email }}</span>
+                </span>
+                <span class="lib-actions">
+                    <a class="lib-link" href="{{ url_for('users_app.update', user_id = user.user_id) }}">編集</a>
+                    <a class="lib-link lib-link-danger" href="{{ url_for('users_app.delete', user_id = user.user_id) }}">削除</a>
+                </span>
+            </li>
+        {% else %}
+            <li class="lib-list-empty">登録された利用者はいません。</li>
+        {% endfor %}
+        </ul>
+        <p class="lib-card-footer"><a class="lib-btn" href="{{url_for('users_app.create')}}">＋ 利用者登録</a></p>
+    </div>
+{% endblock %}

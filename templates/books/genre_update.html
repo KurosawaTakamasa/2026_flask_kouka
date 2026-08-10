@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}ジャンルの情報を編集{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">ジャンル編集</div>
+        <h1 class="lib-page-title">ジャンルの情報を編集</h1>
+        <form method="POST" class="lib-form">
+            {{form.csrf_token}}
+            <p class="lib-id-line">ジャンルID: <span class="lib-id">{{genre.genre_id}}</span></p>
+            <div class="lib-field">
+                <label for="name">ジャンル名</label>
+                <input type="text" id="name" name="name" value="{{genre.name}}">
+            </div>
+            <div class="lib-field lib-field-submit">
+                <input type="submit" class="lib-btn" value="変更する">
+            </div>
+        </form>
+    </div>
+{% endblock %}

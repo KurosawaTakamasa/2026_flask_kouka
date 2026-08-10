@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}管理者情報{% endblock %}
+
+
+{% block content %}
+    <div class="lib-card">
+        <div class="lib-card-tab">管理者情報</div>
+        <h1 class="lib-page-title">管理者情報</h1>
+        <div class="lib-table-wrap">
+            <table class="lib-table">
+                <tbody>
+                    <tr>
+                        <th>ID</th>
+                        <td class="lib-cell-mono">{{ admin.admin_id }}</td>
+                    </tr>
+                    <tr>
+                        <th>名前</th>
+                        <td>{{ admin.name }}</td>
+                    </tr>
+                    <tr>
+                        <th>ログインID</th>
+                        <td>{{ admin.login_id }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- パスワード変更ページへのリンク -->
+        <div class="lib-card-footer">
+            <a href="{{ url_for('admins_app.change_password') }}" class="lib-btn lib-btn-primary">パスワード変更</a>
+{% endblock %}

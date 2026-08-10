@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}ホーム{% endblock %}
+
+{% block content %}
+    {% if current_user.is_authenticated %}
+    <section class="lib-menu-intro">
+        <h1 class="lib-page-title">図書館管理システム</h1>
+        <p class="lib-page-lead">利用者・蔵書・貸出の管理はこちらから。</p>
+    </section>
+    <div class="lib-menu-sections">
+        <section class="lib-menu-section lib-menu-section--users">
+            <h2 class="lib-menu-section-title">利用者</h2>
+            <nav class="lib-menu-grid">
+                <a class="lib-menu-card" href="{{url_for('users_app.list')}}">
+                    <span class="lib-menu-label">利用者一覧</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('users_app.create')}}">
+                    <span class="lib-menu-label">利用者登録</span>
+                </a>
+            </nav>
+        </section>
+
+        <section class="lib-menu-section lib-menu-section--books">
+            <h2 class="lib-menu-section-title">蔵書</h2>
+            <nav class="lib-menu-grid">
+                <a class="lib-menu-card" href="{{url_for('books_app.list')}}">
+                    <span class="lib-menu-label">本の一覧</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('books_app.create')}}">
+                    <span class="lib-menu-label">本の新規登録</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('books_app.genre_list')}}">
+                    <span class="lib-menu-label">ジャンルの一覧</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('books_app.create_genre')}}">
+                    <span class="lib-menu-label">ジャンルの登録</span>
+                </a>
+            </nav>
+        </section>
+
+        <section class="lib-menu-section lib-menu-section--borrow">
+            <h2 class="lib-menu-section-title">貸出</h2>
+            <nav class="lib-menu-grid">
+                <a class="lib-menu-card" href="{{url_for('borrow_app.borrow')}}">
+                    <span class="lib-menu-label">本の貸出</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('borrow_app.list')}}">
+                    <span class="lib-menu-label">貸出中の本一覧</span>
+                </a>
+                <a class="lib-menu-card" href="{{url_for('borrow_app.history')}}">
+                    <span class="lib-menu-label">返却済みの本一覧</span>
+                </a>
+            </nav>
+        </section>
+
+        <section class="lib-menu-section lib-menu-section--admins">
+            <h2 class="lib-menu-section-title">管理者</h2>
+            <nav class="lib-menu-grid">
+                <a class="lib-menu-card" href="{{url_for('admins_app.create')}}">
+                    <span class="lib-menu-label">新規管理者登録</span>
+                </a>
+            </nav>
+        </section>
+    </div>
+    {% else %}
+    <section class="lib-menu-intro">
+        <h1 class="lib-page-title">図書館管理システム</h1>
+        <p class="lib-page-lead">利用者・蔵書・貸出の管理を行うには、ログインが必要です。</p>
+        <br>
+    </section>
+    <div class="lib-card lib-card-narrow lib-card-center">
+        <div class="lib-card-tab">管理者認証</div>
+        <p class="lib-form-note">続けるにはログインしてください。</p>
+        <a class="lib-btn" href="{{ url_for('admins_app.login') }}">ログインする</a>
+    </div>
+    {% endif %}
+{% endblock %}

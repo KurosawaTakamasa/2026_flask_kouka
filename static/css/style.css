@@ -1,0 +1,703 @@
+/* ============================================================
+   図書館管理システム — Library Ledger
+   デザインコンセプト: 図書カード目録(card catalog)と貸出台帳の
+   紙とインクの質感を、実務で使う管理画面として落とし込む。
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* -- 色: 台帳の紙とインク -- */
+  --lib-paper: #e3e0d2;
+  --lib-paper-deep: #d3cdb7;
+  --lib-card: #fbfaf4;
+  --lib-ink: #202f28;
+  --lib-ink-soft: #4c584f;
+  --lib-ink-faint: #8b9089;
+  --lib-brass: #a3792f;
+  --lib-brass-deep: #7f5c22;
+  --lib-stamp-red: #8c3626;
+  --lib-stamp-red-bg: #f6e6de;
+  --lib-stamp-green: #3f6a4a;
+  --lib-stamp-green-bg: #e4ecdf;
+  --lib-border: #cdc6a9;
+
+  /* -- タイポグラフィ -- */
+  --lib-font-display: "Zilla Slab", Georgia, serif;
+  --lib-font-body: "Inter", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --lib-font-mono: "IBM Plex Mono", "SF Mono", monospace;
+
+  --lib-radius: 3px;
+  --lib-shadow: 0 1px 0 rgba(32, 47, 40, 0.06), 0 8px 20px -12px rgba(32, 47, 40, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--lib-paper);
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.015) 0%, rgba(0, 0, 0, 0) 6%),
+    repeating-linear-gradient(0deg, rgba(32, 47, 40, 0.025) 0px, rgba(32, 47, 40, 0.025) 1px, transparent 1px, transparent 32px);
+  color: var(--lib-ink);
+  font-family: var(--lib-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--lib-brass-deep);
+}
+
+/* ---------- 上部バー ---------- */
+
+.lib-topbar {
+  border-bottom: 2px solid var(--lib-ink);
+  background: var(--lib-card);
+}
+
+.lib-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.lib-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--lib-ink);
+}
+
+/* ---------- グローバルナビゲーション ---------- */
+
+.lib-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+}
+
+.lib-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lib-nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--lib-ink-soft);
+  text-decoration: none;
+  padding: 0.1rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.lib-nav-link:hover {
+  color: var(--lib-ink);
+  border-bottom-color: var(--lib-border);
+}
+
+.lib-nav-link.is-active {
+  color: var(--lib-ink);
+  font-weight: 600;
+  border-bottom-color: var(--lib-brass);
+}
+
+.lib-nav-link:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 2px;
+}
+
+.lib-nav-account {
+  gap: 0.75rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--lib-border);
+}
+
+.lib-nav-user {
+  font-size: 0.82rem;
+  color: var(--lib-ink-soft);
+  white-space: nowrap;
+}
+
+.lib-nav-user a {
+  color: var(--lib-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.lib-nav-user a:hover {
+  border-bottom-color: var(--lib-brass);
+}
+
+.lib-nav-user a:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 2px;
+}
+
+.lib-logout-form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.lib-logout-btn {
+  font-family: var(--lib-font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lib-stamp-red);
+  background: none;
+  border: 1px solid var(--lib-stamp-red);
+  border-radius: var(--lib-radius);
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+}
+
+.lib-logout-btn:hover {
+  color: var(--lib-card);
+  background: var(--lib-stamp-red);
+}
+
+.lib-logout-btn:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 2px;
+}
+
+.lib-brand-mark {
+  font-size: 1.5rem;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.lib-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.lib-brand-title {
+  font-family: var(--lib-font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.lib-brand-sub {
+  font-family: var(--lib-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lib-ink-faint);
+}
+
+/* ---------- 全体レイアウト ---------- */
+
+.lib-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.lib-page-title {
+  font-family: var(--lib-font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin: 0 0 1.25rem;
+  color: var(--lib-ink);
+}
+
+.lib-page-lead {
+  color: var(--lib-ink-soft);
+  margin: 0.35rem 0 0;
+}
+
+/* ---------- カード（索引カード風パネル） ---------- */
+
+.lib-card {
+  position: relative;
+  background: var(--lib-card);
+  border: 1px solid var(--lib-border);
+  border-radius: var(--lib-radius);
+  box-shadow: var(--lib-shadow);
+  padding: 2.25rem 1.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.lib-card-narrow {
+  max-width: 480px;
+}
+
+.lib-card-center {
+  text-align: center;
+}
+
+.lib-card-center .lib-btn {
+  margin-top: 0.5rem;
+}
+
+/* 目録カードの「見出しタブ」— 台帳のインデックスタブを模す */
+.lib-card-tab {
+  position: absolute;
+  top: -1px;
+  left: 1.5rem;
+  transform: translateY(-100%);
+  background: var(--lib-ink);
+  color: var(--lib-card);
+  font-family: var(--lib-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  padding: 0.35rem 0.75rem 0.4rem;
+  border-radius: var(--lib-radius) var(--lib-radius) 0 0;
+}
+
+.lib-card-footer {
+  margin: 1.5rem 0 0;
+}
+
+.lib-form-note {
+  font-size: 0.85rem;
+  color: var(--lib-ink-soft);
+}
+
+/* ---------- フラッシュメッセージ(通知スタンプ) ---------- */
+
+.lib-flash {
+  margin: 0 0 1.1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--lib-stamp-green-bg);
+  border: 1px solid var(--lib-stamp-green);
+  border-left: 4px solid var(--lib-stamp-green);
+  border-radius: var(--lib-radius);
+  color: var(--lib-stamp-green);
+  font-size: 0.85rem;
+}
+
+.lib-flash p {
+  margin: 0;
+}
+
+.lib-flash p + p {
+  margin-top: 0.35rem;
+}
+
+/* ---------- テーブル（台帳） ---------- */
+
+.lib-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.lib-table thead th {
+  text-align: left;
+  font-family: var(--lib-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lib-ink-soft);
+  border-bottom: 2px solid var(--lib-ink);
+  padding: 0.1rem 0.75rem 0.6rem;
+}
+
+.lib-table tbody td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--lib-border);
+  vertical-align: middle;
+}
+
+.lib-table tbody th {
+  text-align: left;
+  font-family: var(--lib-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lib-ink-soft);
+  padding: 0.7rem 1.5rem 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--lib-border);
+  white-space: nowrap;
+}
+
+.lib-table tbody tr:nth-child(even) {
+  background: rgba(32, 47, 40, 0.03);
+}
+
+.lib-table tbody tr:hover {
+  background: rgba(163, 121, 47, 0.09);
+}
+
+.lib-cell-title {
+  font-weight: 600;
+}
+
+.lib-cell-mono {
+  font-family: var(--lib-font-mono);
+  font-size: 0.85rem;
+  color: var(--lib-ink-soft);
+  white-space: nowrap;
+}
+
+.lib-table-empty td {
+  color: var(--lib-ink-faint);
+  font-style: normal;
+  text-align: center;
+  padding: 1.5rem 0.75rem;
+}
+
+.lib-table-wrap {
+  overflow-x: auto;
+}
+
+/* ---------- リスト（利用者名簿） ---------- */
+
+.lib-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lib-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.1rem;
+  border-bottom: 1px solid var(--lib-border);
+}
+
+.lib-list-row:first-child {
+  border-top: 1px solid var(--lib-border);
+}
+
+.lib-list-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-list-name {
+  font-weight: 600;
+}
+
+.lib-list-email {
+  font-family: var(--lib-font-mono);
+  font-size: 0.8rem;
+  color: var(--lib-ink-soft);
+}
+
+.lib-list-empty {
+  color: var(--lib-ink-faint);
+  padding: 1rem 0.1rem;
+  border-top: 1px solid var(--lib-border);
+  border-bottom: 1px solid var(--lib-border);
+}
+
+/* ---------- タグ / スタンプ ---------- */
+
+.lib-tag {
+  display: inline-block;
+  font-family: var(--lib-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--lib-border);
+  border-radius: var(--lib-radius);
+  color: var(--lib-ink-soft);
+  background: rgba(32, 47, 40, 0.03);
+}
+
+/* 貸出中・在庫状態のインクスタンプ風バッジ */
+.lib-stamp {
+  display: inline-block;
+  font-family: var(--lib-font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+.lib-stamp-red {
+  color: var(--lib-stamp-red);
+  background: var(--lib-stamp-red-bg);
+}
+
+.lib-stamp-green {
+  color: var(--lib-stamp-green);
+  background: var(--lib-stamp-green-bg);
+}
+
+/* ---------- メニュー（ホーム画面） ---------- */
+
+.lib-menu-intro {
+  margin-bottom: 0.5rem;
+}
+
+.lib-menu-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.lib-menu-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--lib-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lib-ink-soft);
+  margin: 0 0 0.75rem;
+}
+
+.lib-menu-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--lib-border);
+}
+
+.lib-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.lib-menu-card {
+  display: flex;
+  align-items: center;
+  background: var(--lib-card);
+  border: 1px solid var(--lib-border);
+  border-left: 4px solid var(--lib-brass);
+  border-radius: var(--lib-radius);
+  box-shadow: var(--lib-shadow);
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+  color: var(--lib-ink);
+  transition: transform 0.12s ease;
+}
+
+.lib-menu-card:hover {
+  transform: translateX(2px);
+}
+
+.lib-menu-section--users .lib-menu-card {
+  border-left-color: var(--lib-brass);
+}
+
+.lib-menu-section--books .lib-menu-card {
+  border-left-color: var(--lib-ink-soft);
+}
+
+.lib-menu-section--borrow .lib-menu-card {
+  border-left-color: var(--lib-stamp-red);
+}
+
+.lib-menu-section--admins .lib-menu-card {
+  border-left-color: var(--lib-stamp-green);
+}
+
+.lib-menu-label {
+  font-weight: 600;
+}
+
+.lib-menu-tag {
+  font-family: var(--lib-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--lib-ink-faint);
+  border: 1px solid var(--lib-border);
+  border-radius: var(--lib-radius);
+  padding: 0.2rem 0.4rem;
+  white-space: nowrap;
+}
+
+/* ---------- フォーム ---------- */
+
+.lib-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.lib-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lib-field label {
+  font-family: var(--lib-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lib-ink-soft);
+}
+
+.lib-form-errors {
+  list-style: none;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lib-form-errors li {
+  font-size: 0.78rem;
+  color: var(--lib-stamp-red);
+}
+
+.lib-form input[type="text"],
+.lib-form input[type="email"],
+.lib-form input[type="number"],
+.lib-form input[type="password"],
+.lib-form select,
+.lib-form textarea {
+  font-family: var(--lib-font-body);
+  font-size: 0.95rem;
+  color: var(--lib-ink);
+  background: #fff;
+  border: 1px solid var(--lib-border);
+  border-radius: var(--lib-radius);
+  padding: 0.55rem 0.7rem;
+}
+
+.lib-form select[multiple] {
+  min-height: 8rem;
+}
+
+.lib-form input:focus-visible,
+.lib-form select:focus-visible,
+.lib-form textarea:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 1px;
+}
+
+.lib-field-submit {
+  margin-top: 0.4rem;
+}
+
+.lib-id-line {
+  font-family: var(--lib-font-mono);
+  font-size: 0.85rem;
+  color: var(--lib-ink-soft);
+  margin: 0;
+}
+
+.lib-id {
+  color: var(--lib-ink);
+  font-weight: 600;
+}
+
+/* ---------- ボタン / リンク ---------- */
+
+.lib-btn {
+  display: inline-block;
+  font-family: var(--lib-font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--lib-card);
+  background: var(--lib-ink);
+  border: 1px solid var(--lib-ink);
+  border-radius: var(--lib-radius);
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.12s ease;
+}
+
+.lib-btn:hover {
+  background: var(--lib-brass-deep);
+  border-color: var(--lib-brass-deep);
+}
+
+.lib-btn:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 2px;
+}
+
+.lib-actions {
+  display: inline-flex;
+  gap: 0.9rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.lib-link {
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.lib-link:hover {
+  border-bottom-color: currentColor;
+}
+
+.lib-link-danger {
+  color: var(--lib-stamp-red);
+}
+
+/* ---------- レスポンシブ ---------- */
+
+@media (max-width: 640px) {
+  .lib-shell {
+    padding: 1.25rem 0.9rem 3rem;
+  }
+
+  .lib-card {
+    padding: 2rem 1.1rem 1.35rem;
+  }
+
+  .lib-list-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .lib-topbar-inner {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .lib-nav {
+    width: 100%;
+    gap: 0.35rem 1.1rem;
+  }
+
+  .lib-nav-account {
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- 動きを減らす設定への配慮 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

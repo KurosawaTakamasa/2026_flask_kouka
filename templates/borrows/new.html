@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}貸出処理{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">貸出受付</div>
+        <h1 class="lib-page-title">貸出処理</h1>
+        <form method="POST" class="lib-form">
+            {{form.csrf_token}}
+            <div class="lib-field">
+                {{form.user.label}}
+                {{form.user}}
+            </div>
+            <div class="lib-field">
+                {{form.book.label}}
+                {{form.book}}
+            </div>
+            <div class="lib-field lib-field-submit">
+                {{form.submit(class_="lib-btn")}}
+            </div>
+        </form>
+    </div>
+{% endblock %}

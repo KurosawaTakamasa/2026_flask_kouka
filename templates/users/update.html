@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}利用者情報編集{% endblock %}
+
+{% block content %}
+    <div class="lib-card lib-card-narrow">
+        <div class="lib-card-tab">利用者編集</div>
+        <h1 class="lib-page-title">利用者情報編集</h1>
+        <form method="POST" class="lib-form">
+            {{form.csrf_token}}
+            <p class="lib-id-line">ユーザーID: <span class="lib-id">{{user.user_id}}</span></p>
+            <div class="lib-field">
+                <label for="name">利用者名</label>
+                <input type="text" id="name" name="name" value="{{user.name}}">
+            </div>
+            <div class="lib-field">
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" value="{{user.email}}">
+            </div>
+            <div class="lib-field lib-field-submit">
+                <input type="submit" class="lib-btn" value="変更する">
+            </div>
+        </form>
+    </div>
+{% endblock %}

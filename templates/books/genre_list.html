@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}ジャンル一覧{% endblock %}
+
+{% block content %}
+    <div class="lib-card">
+        <div class="lib-card-tab">ジャンル一覧</div>
+        <h1 class="lib-page-title">ジャンル一覧</h1>
+        <div class="lib-table-wrap">
+            <table class="lib-table">
+                <thead>
+                    <tr>
+                        <th>ジャンルID</th>
+                        <th>ジャンル名</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for genre in genres %}
+                        <tr>
+                            <td class="lib-cell-mono">{{ genre.genre_id }}</td>
+                            <td>{{ genre.name }}</td>
+                            <td>
+                                <span class="lib-actions">
+                                    <a class="lib-link" href="{{ url_for('books_app.update_genre', genre_id = genre.genre_id) }}">編集</a>
+                                    <a class="lib-link lib-link-danger" href="{{ url_for('books_app.delete_genre', genre_id = genre.genre_id) }}">削除</a>
+                                </span>
+                            </td>
+                        </tr>
+                    
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- ジャンル登録 -->
+        <p class="lib-card-footer"><a class="lib-btn" href="{{url_for('books_app.create_genre')}}">＋ 新規登録</a></p>
+    </div>
+{% endblock %}

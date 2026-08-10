@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}貸出処理{% endblock %}
+
+{% block content %}
+    <h1>貸出処理</h1>
+    <form method="POST">
+        {{form.csrf_token}}
+        
+        利用者: {{form.user}}
+        <br>
+        貸出可能な本: {{form.book}}
+        <br>
+        {{form.submit()}}
+    </form>
+{% endblock %}
