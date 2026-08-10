@@ -3,160 +3,167 @@ from application.books.forms import BookForm, GenreForm
 from models import db, Books, Borrows, Genre
 from flask_login import login_required
 
-#==========================
-#Blueprintの定義
-#==========================
-books_bp = Blueprint('books_app', __name__, url_prefix='/books')
+# ==========================
+# Blueprintの定義
+# ==========================
+books_bp = Blueprint("books_app", __name__, url_prefix="/books")
 
 
-#==========================
-#ルーティングの定義
-#==========================
+# ==========================
+# ルーティングの定義
+# ==========================
 
-#本の一覧
-@books_bp.route('/list')
+
+# 本の一覧
+@books_bp.route("/list")
 @login_required
 def list():
-    #全本取得
+    # 全本取得
     books = Books.query.all()
-    #画面遷移
-    return render_template('books/list.html', books = books)
+    # 画面遷移
+    return render_template("books/list.html", books=books)
 
-#ジャンルの一覧
-@books_bp.route('/genre_list')
+
+# ジャンルの一覧
+@books_bp.route("/genre_list")
 @login_required
 def genre_list():
-    #全ジャンル取得
+    # 全ジャンル取得
     genres = Genre.query.all()
-    #画面遷移
-    return render_template('books/genre_list.html', genres = genres)
+    # 画面遷移
+    return render_template("books/genre_list.html", genres=genres)
 
-#本の登録
-@books_bp.route('/create', methods=['GET', 'POST'])
+
+# 本の登録
+@books_bp.route("/create", methods=["GET", "POST"])
 @login_required
 def create():
-    #フォーム作成
+    # フォーム作成
     form = BookForm(request.form)
-    #POSTのとき
-    if request.method == 'POST' and form.validate():
-        #入力値の取得
-        title = request.form['title']
-        author = request.form['author']
-        genre = request.form['genre_id']
-        stock = request.form['stock']
-        
-        #本のDB登録処理
+    # POSTのとき
+    if request.method == "POST" and form.validate():
+        # 入力値の取得
+        title = request.form["title"]
+        author = request.form["author"]
+        genre = request.form["genre_id"]
+        stock = request.form["stock"]
+
+        # 本のDB登録処理
         book = Books(title=title, author=author, genre_id=genre, stock=stock)
         db.session.add(book)
         db.session.commit()
-        
-        #画面遷移
-        return redirect(url_for('books_app.list'))
-    
-    #GETのとき
-    #画面遷移
-    return render_template('books/new.html', form=form)
 
-#ジャンルの登録
-@books_bp.route('/create_genre', methods=['GET', 'POST'])
+        # 画面遷移
+        return redirect(url_for("books_app.list"))
+
+    # GETのとき
+    # 画面遷移
+    return render_template("books/new.html", form=form)
+
+
+# ジャンルの登録
+@books_bp.route("/create_genre", methods=["GET", "POST"])
 @login_required
 def create_genre():
-    #フォーム作成
+    # フォーム作成
     form = GenreForm(request.form)
-    #POSTのとき
-    if request.method == 'POST' and form.validate():
-        #入力値の取得
-        name = request.form['name']
-        
-        #本のDB登録処理
+    # POSTのとき
+    if request.method == "POST" and form.validate():
+        # 入力値の取得
+        name = request.form["name"]
+
+        # 本のDB登録処理
         genre = Genre(name=name)
         db.session.add(genre)
         db.session.commit()
-        
-        #画面遷移
-        return redirect(url_for('books_app.genre_list'))
-    
-    #GETのとき
-    #画面遷移
-    return render_template('books/new_genre.html', form=form)
 
-#本の更新
-@books_bp.route('/update/<int:book_id>', methods=['POST', 'GET'])
+        # 画面遷移
+        return redirect(url_for("books_app.genre_list"))
+
+    # GETのとき
+    # 画面遷移
+    return render_template("books/new_genre.html", form=form)
+
+
+# 本の更新
+@books_bp.route("/update/<int:book_id>", methods=["POST", "GET"])
 @login_required
 def update(book_id):
-    #データベースからbook_idに一致するユーザーを取得
+    # データベースからbook_idに一致するユーザーを取得
     book = Books.query.get_or_404(book_id)
-    #フォーム作成
+    # フォーム作成
     form = BookForm(request.form)
-    #POSTのとき
-    if request.method == 'POST':
-        #入力値の取得
-        book.title = request.form['title']
-        book.author = request.form['author']
-        book.genre_id = request.form['genre_id']
-        book.stock = request.form['stock']
-        #DB更新処理
+    # POSTのとき
+    if request.method == "POST":
+        # 入力値の取得
+        book.title = request.form["title"]
+        book.author = request.form["author"]
+        book.genre_id = request.form["genre_id"]
+        book.stock = request.form["stock"]
+        # DB更新処理
         db.session.commit()
-        #画面遷移
-        return redirect(url_for('books_app.list'))
-    #GETのとき
-    #画面遷移
+        # 画面遷移
+        return redirect(url_for("books_app.list"))
+    # GETのとき
+    # 画面遷移
     else:
-        #GET時: bookの値をそのままフォームの初期値にする
+        # GET時: bookの値をそのままフォームの初期値にする
         form = BookForm(obj=book)
 
-    return render_template('books/update.html', book=book, form=form)
+    return render_template("books/update.html", book=book, form=form)
 
-#ジャンルの更新
-@books_bp.route('/update_genre/<int:genre_id>', methods=['POST', 'GET'])
+
+# ジャンルの更新
+@books_bp.route("/update_genre/<int:genre_id>", methods=["POST", "GET"])
 @login_required
 def update_genre(genre_id):
-    #データベースからgenre_idに一致するジャンルを取得
+    # データベースからgenre_idに一致するジャンルを取得
     genre = Genre.query.get_or_404(genre_id)
-    #フォーム作成
+    # フォーム作成
     form = GenreForm(request.form)
-    #POSTのとき
-    if request.method == 'POST':
-        #入力値の取得
-        genre.genre = request.form['name']
-        #DB更新処理
+    # POSTのとき
+    if request.method == "POST":
+        # 入力値の取得
+        genre.genre = request.form["name"]
+        # DB更新処理
         db.session.commit()
-        #画面遷移
-        return redirect(url_for('books_app.genre_list'))
-    #GETのとき
-    #画面遷移
-    return render_template('books/genre_update.html', genre=genre, form=form)
+        # 画面遷移
+        return redirect(url_for("books_app.genre_list"))
+    # GETのとき
+    # 画面遷移
+    return render_template("books/genre_update.html", genre=genre, form=form)
 
-#本の削除
-@books_bp.route('/delete/<int:book_id>')
+
+# 本の削除
+@books_bp.route("/delete/<int:book_id>")
 @login_required
 def delete(book_id):
-    #データベースからuser_idに一致するユーザーを取得
+    # データベースからuser_idに一致するユーザーを取得
     book = Books.query.get_or_404(book_id)
-    #DB削除処理
+    # DB削除処理
     db.session.delete(book)
     db.session.commit()
-    #画面遷移
-    return redirect(url_for('books_app.list'))
+    # 画面遷移
+    return redirect(url_for("books_app.list"))
 
-#ジャンルの削除
-@books_bp.route('/genre_delete/<int:genre_id>')
+
+# ジャンルの削除
+@books_bp.route("/genre_delete/<int:genre_id>")
 @login_required
 def delete_genre(genre_id):
-    #データベースからgenre_idに一致するジャンルを取得
+    # データベースからgenre_idに一致するジャンルを取得
     genre = Genre.query.get_or_404(genre_id)
-    #DB削除処理
+    # DB削除処理
     db.session.delete(genre)
     db.session.commit()
-    #画面遷移
-    return redirect(url_for('books_app.genre_list'))
+    # 画面遷移
+    return redirect(url_for("books_app.genre_list"))
 
 
-#本の在庫を確認するカスタムフィルター
-@books_bp.app_template_filter('check_stock')
+# 本の在庫を確認するカスタムフィルター
+@books_bp.app_template_filter("check_stock")
 def check_stock_filter(stock):
     if stock > 0:
         return stock
     else:
         return "在庫なし"
-    

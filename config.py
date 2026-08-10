@@ -1,10 +1,10 @@
-#================================
-#設定
-#================================
+# ================================
+# 設定
+# ================================
 class Config(object):
-    #デバックモード
+    # デバックモード
     DEBUG = True
-    #警告対策
+    # 警告対策
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    #DB設定
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///library.sqlite'
+    # DB設定
+    SQLALCHEMY_DATABASE_URI = "sqlite:///library.sqlite"
