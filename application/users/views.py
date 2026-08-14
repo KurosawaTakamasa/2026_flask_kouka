@@ -27,8 +27,8 @@ def list():
 
 
 # 登録
-@login_required
 @users_bp.route("/create", methods=["GET", "POST"])
+@login_required
 def create():
     # フォーム作成
     form = UserForm(request.form)
