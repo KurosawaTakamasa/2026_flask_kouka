@@ -7,16 +7,6 @@
         <div class="lib-card-tab">管理者認証</div>
         <h1 class="lib-page-title">ログイン</h1>
 
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-            <div class="lib-flash">
-                {% for message in messages %}
-                <p>{{ message }}</p>
-                {% endfor %}
-            </div>
-            {% endif %}
-        {% endwith %}
-
         <form action="{{ url_for('admins_app.login') }}" method="POST" class="lib-form" novalidate>
             {{ form.hidden_tag() }}
             <div class="lib-field">

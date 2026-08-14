@@ -55,6 +55,15 @@
         </div>
     </header>
     <main class="lib-shell">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+            <div class="lib-flash">
+                {% for message in messages %}
+                <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
         {% block content %}
         {% endblock %}
     </main>
