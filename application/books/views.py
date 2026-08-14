@@ -124,7 +124,7 @@ def update_genre(genre_id):
     # POSTのとき
     if request.method == "POST":
         # 入力値の取得
-        genre.genre = request.form["name"]
+        genre.name = request.form["name"]
         # DB更新処理
         db.session.commit()
         # 画面遷移
