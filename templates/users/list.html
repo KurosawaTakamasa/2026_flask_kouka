@@ -15,7 +15,10 @@
                 </span>
                 <span class="lib-actions">
                     <a class="lib-link" href="{{ url_for('users_app.update', user_id = user.user_id) }}">編集</a>
-                    <a class="lib-link lib-link-danger" href="{{ url_for('users_app.delete', user_id = user.user_id) }}">削除</a>
+                    <form method="POST" action="{{ url_for('users_app.delete', user_id = user.user_id) }}" onsubmit="return confirm('「{{ user.name }}」を削除しますか?');">
+                        {{ delete_form.hidden_tag() }}
+                        {{ delete_form.submit(class_="lib-link lib-link-danger lib-link-btn") }}
+                    </form>
                 </span>
             </li>
         {% else %}

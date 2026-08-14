@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, g
-from application.users.forms import UserForm
+from application.users.forms import UserForm, DeleteForm
 from models import db, Users
 from flask_login import login_required
 
@@ -20,8 +20,10 @@ users_bp = Blueprint("users_app", __name__, url_prefix="/users")
 def list():
     # 全ユーザー取得
     users = Users.query.all()
+    # 削除フォーム作成(一覧内の削除ボタン用)
+    delete_form = DeleteForm()
     # 画面遷移
-    return render_template("users/list.html", users=users)
+    return render_template("users/list.html", users=users, delete_form=delete_form)
 
 
 # 登録
@@ -76,13 +78,16 @@ def update(user_id):
 
 
 # 削除
-@users_bp.route("/delete/<int:user_id>")
+@users_bp.route("/delete/<int:user_id>", methods=["POST"])
 @login_required
 def delete(user_id):
-    # データベースからuser_idに一致するユーザーを取得
-    user = Users.query.get_or_404(user_id)
-    # DB削除処理
-    db.session.delete(user)
-    db.session.commit()
+    # フォーム作成(CSRF検証)
+    form = DeleteForm()
+    if form.validate_on_submit():
+        # データベースからuser_idに一致するユーザーを取得
+        user = Users.query.get_or_404(user_id)
+        # DB削除処理
+        db.session.delete(user)
+        db.session.commit()
     # 画面遷移
     return redirect(url_for("users_app.list"))

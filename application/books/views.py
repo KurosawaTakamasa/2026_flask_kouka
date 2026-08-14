@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from application.books.forms import BookForm, GenreForm
+from application.books.forms import BookForm, GenreForm, DeleteForm
 from models import db, Books, Borrows, Genre
 from flask_login import login_required
 
@@ -20,8 +20,10 @@ books_bp = Blueprint("books_app", __name__, url_prefix="/books")
 def list():
     # 全本取得
     books = Books.query.all()
+    # 削除フォーム作成(一覧内の削除ボタン用)
+    delete_form = DeleteForm()
     # 画面遷移
-    return render_template("books/list.html", books=books)
+    return render_template("books/list.html", books=books, delete_form=delete_form)
 
 
 # ジャンルの一覧
@@ -135,14 +137,17 @@ def update_genre(genre_id):
 
 
 # 本の削除
-@books_bp.route("/delete/<int:book_id>")
+@books_bp.route("/delete/<int:book_id>", methods=["POST"])
 @login_required
 def delete(book_id):
-    # データベースからuser_idに一致するユーザーを取得
-    book = Books.query.get_or_404(book_id)
-    # DB削除処理
-    db.session.delete(book)
-    db.session.commit()
+    # フォーム作成(CSRF検証)
+    form = DeleteForm()
+    if form.validate_on_submit():
+        # データベースからbook_idに一致する本を取得
+        book = Books.query.get_or_404(book_id)
+        # DB削除処理
+        db.session.delete(book)
+        db.session.commit()
     # 画面遷移
     return redirect(url_for("books_app.list"))
 
