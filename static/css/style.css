@@ -646,6 +646,11 @@ a {
   white-space: nowrap;
 }
 
+.lib-actions form {
+  display: inline-flex;
+  margin: 0;
+}
+
 .lib-link {
   font-size: 0.85rem;
   text-decoration: none;
@@ -658,6 +663,21 @@ a {
 
 .lib-link-danger {
   color: var(--lib-stamp-red);
+}
+
+/* リンク風に見せるボタン(削除・返却などPOSTフォームの送信ボタン用) */
+.lib-link-btn {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.lib-link-btn:focus-visible {
+  outline: 2px solid var(--lib-brass);
+  outline-offset: 2px;
 }
 
 /* ---------- レスポンシブ ---------- */

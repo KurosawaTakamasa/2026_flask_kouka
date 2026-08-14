@@ -43,3 +43,9 @@ class GenreForm(FlaskForm):
 
     # 登録ボタン
     submit = SubmitField("登録")
+
+
+# 本の削除確認クラス
+class DeleteForm(FlaskForm):
+    # 削除ボタン
+    submit = SubmitField("削除")

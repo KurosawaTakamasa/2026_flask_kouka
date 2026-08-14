@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from application.borrow.forms import BorrowForm
+from application.borrow.forms import BorrowForm, ReturnForm
 from models import db, Borrows, Books, Users
 from datetime import datetime
 from flask_login import login_required
@@ -28,8 +28,11 @@ def list():
         .all()
     )
 
+    # 返却フォーム作成(一覧内の返却ボタン用)
+    return_form = ReturnForm()
+
     # 画面遷移
-    return render_template("borrows/active.html", borrows=borrows)
+    return render_template("borrows/active.html", borrows=borrows, return_form=return_form)
 
 
 # 本の貸出処理
@@ -63,20 +66,23 @@ def borrow():
 
 
 # 返却の処理
-@borrow_bp.route("/return/<int:borrow_id>")
+@borrow_bp.route("/return/<int:borrow_id>", methods=["POST"])
 @login_required
 def return_book(borrow_id):
-    # データベースからborrow_idに一致する貸出記録を取得
-    borrow = Borrows.query.get_or_404(borrow_id)
-    # 返却日を現在の日付に設定
-    borrow.return_date = datetime.today()
-    # DB更新処理
-    db.session.commit()
+    # フォーム作成(CSRF検証)
+    form = ReturnForm()
+    if form.validate_on_submit():
+        # データベースからborrow_idに一致する貸出記録を取得
+        borrow = Borrows.query.get_or_404(borrow_id)
+        # 返却日を現在の日付に設定
+        borrow.return_date = datetime.today()
+        # DB更新処理
+        db.session.commit()
 
-    # 返却された本の在庫を1加算する処理
-    book_record = Books.query.get(borrow.book_id)
-    book_record.stock += 1
-    db.session.commit()
+        # 返却された本の在庫を1加算する処理
+        book_record = Books.query.get(borrow.book_id)
+        book_record.stock += 1
+        db.session.commit()
 
     # 画面遷移
     return redirect(url_for("borrow_app.list"))

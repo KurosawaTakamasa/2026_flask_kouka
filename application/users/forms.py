@@ -33,3 +33,9 @@ class UserForm(FlaskForm):
         existing_user = Users.query.filter_by(email=email.data).first()
         if existing_user:
             raise ValidationError("そのメールアドレスは既に使用されています")
+
+
+# 利用者の削除確認クラス
+class DeleteForm(FlaskForm):
+    # 削除ボタン
+    submit = SubmitField("削除")

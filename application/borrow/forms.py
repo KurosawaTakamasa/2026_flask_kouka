@@ -1,3 +1,4 @@
+from flask_wtf import FlaskForm
 from wtforms import Form
 from wtforms.fields import SubmitField
 from wtforms_sqlalchemy.fields import QuerySelectField
@@ -43,3 +44,9 @@ class BorrowForm(Form):
 
     # 登録ボタン
     submit = SubmitField("貸出")
+
+
+# 返却確認クラス
+class ReturnForm(FlaskForm):
+    # 返却ボタン
+    submit = SubmitField("返却")

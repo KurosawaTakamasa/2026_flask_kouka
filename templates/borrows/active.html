@@ -26,7 +26,10 @@
                         <td class="lib-cell-mono">{{ borrow.borrowed_date.strftime('%Y-%m-%d %H:%M') }}</td>
                         <td>
                             <span class="lib-actions">
-                                <a class="lib-link" href="{{ url_for('borrow_app.return_book', borrow_id = borrow.borrow_id) }}">返却</a>
+                                <form method="POST" action="{{ url_for('borrow_app.return_book', borrow_id = borrow.borrow_id) }}">
+                                    {{ return_form.hidden_tag() }}
+                                    {{ return_form.submit(class_="lib-link lib-link-btn") }}
+                                </form>
                                 <span class="lib-stamp lib-stamp-red">貸出中</span>
                             </span>
                         </td>
