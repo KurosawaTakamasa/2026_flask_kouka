@@ -15,6 +15,7 @@ admins_bp = Blueprint("admins_app", __name__, url_prefix="/admins")
 
 
 # 登録
+@login_required
 @admins_bp.route("/create", methods=["GET", "POST"])
 def create():
     # フォーム作成
