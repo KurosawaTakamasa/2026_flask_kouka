@@ -49,7 +49,7 @@ class AdminForm(FlaskForm):
                 "パスワードには【英数字と記号: !@#^&*()_%】を含める必要があります"
             )
 
-    def validate_loginId(self, login_id):
+    def validate_login_id(self, login_id):
         existing_user = Admins.query.filter_by(login_id=login_id.data).first()
         if existing_user:
             raise ValidationError("そのログインIDは既に使用されています")
