@@ -1,17 +1,16 @@
 {% extends "base.html" %}
 {% block title %}新規登録{% endblock %}
 
+{% from "_formhelpers.html" import render_field %}
+
 {% block content %}
     <div class="lib-card lib-card-narrow">
         <div class="lib-card-tab">受入カード</div>
         <h1 class="lib-page-title">ジャンルの新規登録</h1>
-        <form method="POST" class="lib-form">
+
+        <form method="POST" class="lib-form" novalidate>
             {{form.csrf_token}}
-            <div class="lib-field">
-                {{form.name.label}}
-                {{form.name}}
-            </div>
-            
+            {{ render_field(form.name) }}
             <div class="lib-field lib-field-submit">
                 {{form.submit(class_="lib-btn")}}
             </div>

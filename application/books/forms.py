@@ -55,7 +55,9 @@ class BookForm(FlaskForm):
 # ジャンル入力クラス
 class GenreForm(FlaskForm):
     # ジャンル: 文字列入力
-    name = StringField("ジャンル: ", render_kw={"placeholder": "(例)小説"})
+    name = StringField("ジャンル: ", 
+                    validators=[DataRequired("ジャンル名は必須入力です")],
+                    render_kw={"placeholder": "(例)小説"})
 
     # 登録ボタン
     submit = SubmitField("登録")
