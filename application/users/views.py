@@ -62,10 +62,10 @@ def create():
 def update(user_id):
     # データベースからuser_idに一致するユーザーを取得
     user = Users.query.get_or_404(user_id)
-    # フォーム作成
-    form = UserForm(request.form)
+    # フォーム作成(自分自身のメールアドレスを重複エラーから除外)
+    form = UserForm(request.form, user_id=user_id)
     # POSTのとき
-    if request.method == "POST":
+    if request.method == "POST" and form.validate():
         # 入力値の取得
         user.name = request.form["name"]
         user.email = request.form["email"]
@@ -74,6 +74,9 @@ def update(user_id):
         # 画面遷移
         return redirect(url_for("users_app.list"))
     # GETのとき
+    elif request.method == "GET":
+        # GET時: userの値をそのままフォームの初期値にする
+        form = UserForm(obj=user, user_id=user_id)
     # 画面遷移
     return render_template("users/update.html", user=user, form=form)
 

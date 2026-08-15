@@ -96,7 +96,7 @@ def update(book_id):
     # フォーム作成
     form = BookForm(request.form)
     # POSTのとき
-    if request.method == "POST":
+    if request.method == "POST" and form.validate():
         # 入力値の取得
         book.title = request.form["title"]
         book.author = request.form["author"]
@@ -108,7 +108,7 @@ def update(book_id):
         return redirect(url_for("books_app.list"))
     # GETのとき
     # 画面遷移
-    else:
+    elif request.method == "GET":
         # GET時: bookの値をそのままフォームの初期値にする
         form = BookForm(obj=book)
 

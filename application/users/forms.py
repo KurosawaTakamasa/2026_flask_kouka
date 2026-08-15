@@ -10,6 +10,11 @@ from models import Users
 
 # ユーザー情報クラス
 class UserForm(FlaskForm):
+    # 編集時、自分自身のメールアドレスを重複エラーから除外するためのID
+    def __init__(self, *args, **kwargs):
+        self.user_id = kwargs.pop("user_id", None)
+        super().__init__(*args, **kwargs)
+
     # 利用者名: 文字列入力
     name = StringField(
         "利用者名: ",
@@ -31,7 +36,7 @@ class UserForm(FlaskForm):
 
     def validate_email(self, email):
         existing_user = Users.query.filter_by(email=email.data).first()
-        if existing_user:
+        if existing_user and existing_user.user_id != self.user_id:
             raise ValidationError("そのメールアドレスは既に使用されています")
 
 

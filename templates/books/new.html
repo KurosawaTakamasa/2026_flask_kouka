@@ -2,28 +2,18 @@
 
 {% block title %}新規登録{% endblock %}
 
+{% from "_formhelpers.html" import render_field %}
+
 {% block content %}
     <div class="lib-card lib-card-narrow">
         <div class="lib-card-tab">受入カード</div>
         <h1 class="lib-page-title">本の新規登録</h1>
-        <form method="POST" class="lib-form">
+        <form method="POST" class="lib-form" novalidate>
             {{form.csrf_token}}
-            <div class="lib-field">
-                {{form.title.label}}
-                {{form.title}}
-            </div>
-            <div class="lib-field">
-                {{form.author.label}}
-                {{form.author}}
-            </div>
-            <div class="lib-field">
-                {{form.genre_id.label}}
-                {{form.genre_id}}
-            </div>
-            <div class="lib-field">
-                {{form.stock.label}}
-                {{form.stock}}
-            </div>
+            {{ render_field(form.title) }}
+            {{ render_field(form.author) }}
+            {{ render_field(form.genre_id) }}
+            {{ render_field(form.stock) }}
             <div class="lib-field lib-field-submit">
                 {{form.submit(class_="lib-btn")}}
             </div>
