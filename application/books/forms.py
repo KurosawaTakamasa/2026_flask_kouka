@@ -5,7 +5,7 @@ from wtforms import (
     IntegerField,
     SubmitField,
 )
-from wtforms.validators import DataRequired, NumberRange
+from wtforms.validators import DataRequired, InputRequired, NumberRange
 from models import Books, Genre
 
 # ============================
@@ -42,7 +42,7 @@ class BookForm(FlaskForm):
     stock = IntegerField(
         "在庫冊数: ",
         validators=[
-            DataRequired("在庫冊数は必須入力です"),
+            InputRequired("在庫冊数は必須入力です"),
             NumberRange(min=0, message="在庫冊数は0以上を入力してください"),
         ],
         render_kw={"placeholder": "(例)10"},
