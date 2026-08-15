@@ -242,6 +242,7 @@ a {
 
 .lib-card-narrow {
   max-width: 480px;
+  margin-top: 40px;
 }
 
 .lib-card-center {
