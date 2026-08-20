@@ -2,24 +2,28 @@
 
 {% block title %}ログイン{% endblock %}
 
+{% from "_formhelpers.html" import render_field %}
+
 {% block content %}
     <div class="lib-card lib-card-narrow">
         <div class="lib-card-tab">管理者認証</div>
         <h1 class="lib-page-title">ログイン</h1>
 
         <form action="{{ url_for('admins_app.login') }}" method="POST" class="lib-form" novalidate>
-            {{ form.hidden_tag() }}
-            <div class="lib-field">
-                {{ form.login_id.label }}
-                {{ form.login_id }}
-            </div>
-            <div class="lib-field">
-                {{ form.password.label }}
-                {{ form.password }}
-            </div>
+            {{ form.csrf_token }}
+            {{ render_field(form.login_id) }}
+            {{ render_field(form.password) }}
             <div class="lib-field lib-field-submit">
                 {{ form.submit(class_="lib-btn") }}
             </div>
         </form>
+        
+        <h3>田岡先生へ</h3>
+        <p>管理者ログイン用のIDとパスワードは、以下の通りです</p>
+        <ul>
+            <li>ID: admin</li>
+            <li>パスワード: Ohara_2026</li>
+        </ul>
+
     </div>
 {% endblock %}

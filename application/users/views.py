@@ -95,3 +95,4 @@ def delete(user_id):
         db.session.commit()
     # 画面遷移
     return redirect(url_for("users_app.list"))
+

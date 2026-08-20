@@ -124,7 +124,7 @@ def update_genre(genre_id):
     # フォーム作成
     form = GenreForm(request.form)
     # POSTのとき
-    if request.method == "POST":
+    if request.method == "POST" and form.validate():
         # 入力値の取得
         genre.name = request.form["name"]
         # DB更新処理
@@ -132,6 +132,9 @@ def update_genre(genre_id):
         # 画面遷移
         return redirect(url_for("books_app.genre_list"))
     # GETのとき
+    elif request.method == "GET":
+            # GET時: ジャンルの値をそのままフォームの初期値にする
+            form = GenreForm(obj=genre)
     # 画面遷移
     return render_template("books/genre_update.html", genre=genre, form=form)
 
@@ -172,3 +175,4 @@ def check_stock_filter(stock):
         return stock
     else:
         return "在庫なし"
+

@@ -41,7 +41,7 @@ def create():
         flash("管理者を登録しました")
 
         # 画面遷移
-        return redirect(url_for("admins_app.login"))
+        return redirect(url_for("home"))
 
     # GETのとき
     # 画面遷移
