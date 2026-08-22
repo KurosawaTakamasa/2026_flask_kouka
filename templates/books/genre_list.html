@@ -23,7 +23,10 @@
                             <td>
                                 <span class="lib-actions">
                                     <a class="lib-link" href="{{ url_for('books_app.update_genre', genre_id = genre.genre_id) }}">編集</a>
-                                    <a class="lib-link lib-link-danger" href="{{ url_for('books_app.delete_genre', genre_id = genre.genre_id) }}">削除</a>
+                                    <form method="POST" action="{{ url_for('books_app.delete_genre', genre_id=genre.genre_id) }}" class="lib-inline-form">
+                                        {{ delete_form.hidden_tag() }}
+                                        <button type="submit" class="lib-link lib-link-danger">削除</button>
+                                    </form>
                                 </span>
                             </td>
                         </tr>

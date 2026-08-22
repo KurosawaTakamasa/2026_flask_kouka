@@ -32,8 +32,12 @@ def list():
 def genre_list():
     # 全ジャンル取得
     genres = Genre.query.all()
+    # 削除フォーム作成(一覧内の削除ボタン用)
+    delete_form = DeleteForm()
     # 画面遷移
-    return render_template("books/genre_list.html", genres=genres)
+    return render_template(
+        "books/genre_list.html", genres=genres, delete_form=delete_form
+    )
 
 
 # 本の登録
@@ -156,14 +160,17 @@ def delete(book_id):
 
 
 # ジャンルの削除
-@books_bp.route("/genre_delete/<int:genre_id>")
+@books_bp.route("/genre_delete/<int:genre_id>", methods=["POST"])
 @login_required
 def delete_genre(genre_id):
-    # データベースからgenre_idに一致するジャンルを取得
-    genre = Genre.query.get_or_404(genre_id)
-    # DB削除処理
-    db.session.delete(genre)
-    db.session.commit()
+    # フォーム作成(CSRF検証)
+    form = DeleteForm()
+    if form.validate_on_submit():
+        # データベースからgenre_idに一致するジャンルを取得
+        genre = Genre.query.get_or_404(genre_id)
+        # DB削除処理
+        db.session.delete(genre)
+        db.session.commit()
     # 画面遷移
     return redirect(url_for("books_app.genre_list"))
 

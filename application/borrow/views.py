@@ -72,16 +72,17 @@ def return_book(borrow_id):
     # フォーム作成(CSRF検証)
     form = ReturnForm()
     if form.validate_on_submit():
-        # データベースからborrow_idに一致する貸出記録を取得
-        borrow = Borrows.query.get_or_404(borrow_id)
+        # 未返却の貸出記録だけを取得し、二重返却を防ぐ
+        borrow = Borrows.query.filter_by(
+            borrow_id=borrow_id, return_date=None
+        ).first_or_404()
         # 返却日を現在の日付に設定
         borrow.return_date = datetime.today()
-        # DB更新処理
-        db.session.commit()
 
         # 返却された本の在庫を1加算する処理
         book_record = Books.query.get(borrow.book_id)
         book_record.stock += 1
+        # 返却処理と在庫更新をまとめてDBへ反映
         db.session.commit()
 
     # 画面遷移

@@ -1,5 +1,4 @@
 from flask_wtf import FlaskForm
-from wtforms import Form
 from wtforms.fields import SubmitField
 from wtforms_sqlalchemy.fields import QuerySelectField
 from models import db, Books, Users, Borrows
@@ -25,7 +24,7 @@ def choice_users():
 
 
 # 貸出する本の入力用クラス
-class BorrowForm(Form):
+class BorrowForm(FlaskForm):
     # 利用者名: 選択肢から選ぶ
     user = QuerySelectField(
         "利用者",
