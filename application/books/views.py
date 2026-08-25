@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from application.books.forms import BookForm, GenreForm, DeleteForm
 from models import db, Books, Borrows, Genre
 from flask_login import login_required
@@ -168,9 +168,17 @@ def delete_genre(genre_id):
     if form.validate_on_submit():
         # データベースからgenre_idに一致するジャンルを取得
         genre = Genre.query.get_or_404(genre_id)
+
+        # 本で使用中のジャンルは削除しない
+        used_book = Books.query.filter_by(genre_id=genre_id).first()
+        if used_book:
+            flash(f"「{genre.name}」は本に使用されているため削除できません")
+            return redirect(url_for("books_app.genre_list"))
+
         # DB削除処理
         db.session.delete(genre)
         db.session.commit()
+        flash(f"「{genre.name}」を削除しました")
     # 画面遷移
     return redirect(url_for("books_app.genre_list"))
 
