@@ -45,9 +45,6 @@ def create():
         db.session.add(user)
         db.session.commit()
 
-        # フラッシュメッセージ
-        flash("ユーザーを登録しました")
-
         # 画面遷移
         return redirect(url_for("users_app.list"))
 
